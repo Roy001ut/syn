@@ -5,6 +5,7 @@ import java.time.LocalDateTime;
  */
 public class CreateTaskInputData {
 
+    private final String userId;
     private final String taskName;
     private final LocalDateTime startTime;
     private final LocalDateTime deadline;
@@ -14,7 +15,8 @@ public class CreateTaskInputData {
     private final String description;
 
 
-    public CreateTaskInputData(String taskName, LocalDateTime startTime, LocalDateTime deadline, String taskGroup, boolean status,int priority, String description){
+    public CreateTaskInputData(String userId, String taskName, LocalDateTime startTime, LocalDateTime deadline, String taskGroup, boolean status,int priority, String description){
+        this.userId = userId;
         this.taskName = taskName;
         this.startTime = startTime;
         this.deadline = deadline;
@@ -24,6 +26,7 @@ public class CreateTaskInputData {
         this.description = description;
     }
 
+    String getUserId() {return userId;}
     String getTaskName() {return taskName;}
     LocalDateTime getStartTime() {return startTime;}
     LocalDateTime getDeadline() {return deadline;}

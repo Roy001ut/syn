@@ -28,6 +28,11 @@ public class HabitBuilder {
         return this;
     }
 
+    public HabitBuilder setLastDateTimeCompleted(LocalDateTime lastDateTimeCompleted) {
+        this.lastDateTimeCompleted = lastDateTimeCompleted;
+        return this;
+    }
+
     public HabitBuilder setHabitGroup(String habitGroup) {
         this.habitGroup = habitGroup;
         return this;
@@ -55,7 +60,7 @@ public class HabitBuilder {
         if (startDateTime == null) {
             throw new IllegalStateException("startDateTime must not be null");
         }
-        return new Habit(habitName, startDateTime, frequency, habitGroup, streakCount, priority, status);
+        return new Habit(habitName, startDateTime, frequency, lastDateTimeCompleted, habitGroup, streakCount, priority, status);
     }
 
 }

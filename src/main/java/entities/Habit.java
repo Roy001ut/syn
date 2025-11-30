@@ -7,6 +7,7 @@ public class Habit implements Completable {
     private String habitName;
     private LocalDateTime startDateTime;
     private int frequency;
+    private LocalDateTime lastDateTimeCompleted;
     private String habitGroup;
     private int streakCount;
     private int priority;
@@ -16,6 +17,7 @@ public class Habit implements Completable {
     Habit(String habitName,
           LocalDateTime startDateTime,
           int frequency,
+          LocalDateTime lastDateTimeCompleted,
           String habitGroup,
           int streakCount,
           int priority,
@@ -23,6 +25,7 @@ public class Habit implements Completable {
         this.habitName = habitName;
         this.startDateTime = startDateTime;
         this.frequency = frequency;
+        this.lastDateTimeCompleted = lastDateTimeCompleted;
         this.habitGroup = habitGroup;
         this.streakCount = streakCount;
         this.priority = priority;
@@ -47,11 +50,11 @@ public class Habit implements Completable {
     }
 
     /**
-     * @return
+     * @return the start date time for habits (due date concept doesn't apply)
      */
     @Override
     public LocalDateTime getDueDate() {
-        return this.getDueDate();
+        return this.startDateTime;
     }
 
 
@@ -65,6 +68,9 @@ public class Habit implements Completable {
 
     public int getFrequency() { return this.frequency; }
     public void setFrequency(int frequency) { this.frequency = frequency; }
+
+    public LocalDateTime getLastDateTimeCompleted() { return this.lastDateTimeCompleted; }
+    public void setLastDateTimeCompleted(LocalDateTime lastDateTimeCompleted) { this.lastDateTimeCompleted = lastDateTimeCompleted; }
 
     public String getHabitGroup() { return this.habitGroup; }
     public void setHabitGroup(String habitGroup) { this.habitGroup = habitGroup; }

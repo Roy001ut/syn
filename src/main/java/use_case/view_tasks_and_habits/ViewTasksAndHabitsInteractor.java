@@ -124,6 +124,7 @@ public class ViewTasksAndHabitsInteractor implements ViewTasksAndHabitsInputBoun
                 String habitName = habit.getName();
                 LocalDateTime habitStartDateTime = habit.getStartTime();
                 int habitFrequency = habit.getFrequency();
+                LocalDateTime habitLastDateTimeCompleted = habit.getLastDateTimeCompleted();
                 String habitGroup = habit.getHabitGroup();
                 int habitStreakCount = habit.getStreakCount();
                 int priority = habit.getPriority();
@@ -186,7 +187,66 @@ public class ViewTasksAndHabitsInteractor implements ViewTasksAndHabitsInputBoun
 
                 formattedHabit.add(Integer.toString(habitFrequency));
 
+                // Last Date Time Completed
+                if (habitLastDateTimeCompleted != null) {
+                    String lastCompletedToString = habitLastDateTimeCompleted.toString();
+                    switch (lastCompletedToString.substring(5, 7)) {
+                        case "01":
+                            formattedHabit.add(lastCompletedToString.substring(8, 10) + " January, " +
+                                    lastCompletedToString.substring(0, 4) + " " + lastCompletedToString.substring(11, 16));
+                            break;
+                        case "02":
+                            formattedHabit.add(lastCompletedToString.substring(8, 10) + " February, " +
+                                    lastCompletedToString.substring(0, 4) + " " + lastCompletedToString.substring(11, 16));
+                            break;
+                        case "03":
+                            formattedHabit.add(lastCompletedToString.substring(8, 10) + " March, " +
+                                    lastCompletedToString.substring(0, 4) + " " + lastCompletedToString.substring(11, 16));
+                            break;
+                        case "04":
+                            formattedHabit.add(lastCompletedToString.substring(8, 10) + " April, " +
+                                    lastCompletedToString.substring(0, 4) + " " + lastCompletedToString.substring(11, 16));
+                            break;
+                        case "05":
+                            formattedHabit.add(lastCompletedToString.substring(8, 10) + " May, " +
+                                    lastCompletedToString.substring(0, 4) + " " + lastCompletedToString.substring(11, 16));
+                            break;
+                        case "06":
+                            formattedHabit.add(lastCompletedToString.substring(8, 10) + " June, " +
+                                    lastCompletedToString.substring(0, 4) + " " + lastCompletedToString.substring(11, 16));
+                            break;
+                        case "07":
+                            formattedHabit.add(lastCompletedToString.substring(8, 10) + " July, " +
+                                    lastCompletedToString.substring(0, 4) + " " + lastCompletedToString.substring(11, 16));
+                            break;
+                        case "08":
+                            formattedHabit.add(lastCompletedToString.substring(8, 10) + " August, " +
+                                    lastCompletedToString.substring(0, 4) + " " + lastCompletedToString.substring(11, 16));
+                            break;
+                        case "09":
+                            formattedHabit.add(lastCompletedToString.substring(8, 10) + " September, " +
+                                    lastCompletedToString.substring(0, 4) + " " + lastCompletedToString.substring(11, 16));
+                            break;
+                        case "10":
+                            formattedHabit.add(lastCompletedToString.substring(8, 10) + " October, " +
+                                    lastCompletedToString.substring(0, 4) + " " + lastCompletedToString.substring(11, 16));
+                            break;
+                        case "11":
+                            formattedHabit.add(lastCompletedToString.substring(8, 10) + " November, " +
+                                    lastCompletedToString.substring(0, 4) + " " + lastCompletedToString.substring(11, 16));
+                            break;
+                        case "12":
+                            formattedHabit.add(lastCompletedToString.substring(8, 10) + " December, " +
+                                    lastCompletedToString.substring(0, 4) + " " + lastCompletedToString.substring(11, 16));
+                            break;
+                    }
+                } else {
+                    formattedHabit.add("Never");
+                }
+
                 formattedHabit.add(habitGroup);
+
+                formattedHabit.add(Integer.toString(habitStreakCount));
 
                 formattedHabit.add(Integer.toString(priority));
 
